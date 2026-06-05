@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>УРОВЕНЬ 85 | Разработка конструктивных решений</title>
+    <!-- Google Fonts + Swiper CSS -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+            color: #0a1e2f;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Header */
+        .header {
+            background: #0a1e2f;
+            color: white;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(0px);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+        .header .container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            padding-top: 16px;
+            padding-bottom: 16px;
+        }
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            background: linear-gradient(135deg, #ffffff, #94a3b8);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .logo span {
+            color: #3b82f6;
+            background: none;
+            -webkit-background-clip: unset;
+            background-clip: unset;
+        }
+        .nav {
+            display: flex;
+            gap: 28px;
+            flex-wrap: wrap;
+        }
+        .nav a {
+            color: #e2e8f0;
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.2s;
+            font-size: 0.95rem;
+        }
+        .nav a:hover {
+            color: #60a5fa;
+        }
+        /* buttons */
+        .btn-primary {
+            background: #1e40af;
+            color: white;
+            padding: 10px 24px;
+            border-radius: 40px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+            transition: 0.2s;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .btn-primary:hover {
+            background: #2563eb;
+            transform: translateY(-2px);
+        }
+        .btn-outline {
+            border: 1.5px solid #1e40af;
+            background: transparent;
+            color: #1e40af;
+            padding: 8px 22px;
+            border-radius: 40px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: 0.2s;
+        }
+        .btn-outline:hover {
+            background: #1e40af;
+            color: white;
+        }
+        /* hero */
+        .hero {
+            background: linear-gradient(120deg, #eef2ff 0%, #ffffff 100%);
+            padding: 70px 0 60px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        .hero h1 {
+            font-size: 3.2rem;
+            font-weight: 800;
+            line-height: 1.2;
+            background: linear-gradient(130deg, #0f172a, #1e3a8a);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 20px;
+        }
+        .hero p {
+            font-size: 1.2rem;
+            color: #2d3a4b;
+            max-width: 650px;
+            margin-bottom: 32px;
+        }
+        /* section titles */
+        .section-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            position: relative;
+            display: inline-block;
+        }
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 60px;
+            height: 4px;
+            background: #2563eb;
+            border-radius: 4px;
+        }
+        .section {
+            padding: 70px 0;
+            border-bottom: 1px solid #e2edf2;
+        }
+        .bg-light {
+            background-color: #ffffff;
+        }
+        /* process grid */
+        .process-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 28px;
+            margin-top: 20px;
+        }
+        .process-card {
+            background: white;
+            border-radius: 24px;
+            padding: 24px 20px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.03);
+            border: 1px solid #eef2ff;
+            transition: 0.2s;
+        }
+        .process-card:hover {
+            transform: translateY(-5px);
+            border-color: #b9d0f8;
+        }
+        .process-num {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #3b82f6;
+            opacity: 0.7;
+            margin-bottom: 12px;
+        }
+        .process-card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 8px;
+        }
+        
+        /* --- НОВЫЙ КРАСИВЫЙ СПИСОК РАСЧЁТОВ --- */
+        .calculations-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+            margin-top: 24px;
+        }
+        .calc-item {
+            background: #f1f5f9;
+            border-radius: 20px;
+            padding: 18px 22px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            transition: all 0.25s;
+            border: 1px solid #e2e8f0;
+            backdrop-filter: blur(2px);
+        }
+        .calc-item:hover {
+            background: #ffffff;
+            transform: translateY(-3px);
+            box-shadow: 0 12px 22px -12px rgba(0,0,0,0.1);
+            border-color: #b9d0f8;
+        }
+        .calc-icon {
+            font-size: 2rem;
+            min-width: 48px;
+            text-align: center;
+        }
+        .calc-text {
+            font-weight: 600;
+            font-size: 1.05rem;
+            color: #0f172a;
+            letter-spacing: -0.2px;
+        }
+        
+        /* ----- НОВЫЙ РАЗДЕЛ: ОПЫТ ПРОЕКТИРОВАНИЯ (стильные карточки) ----- */
+        .experience-stats {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 40px;
+            margin: 40px 0 20px;
+        }
+        .exp-card {
+            background: white;
+            border-radius: 40px;
+            padding: 32px 28px;
+            text-align: center;
+            flex: 1;
+            min-width: 240px;
+            transition: all 0.3s ease;
+            box-shadow: 0 20px 30px -12px rgba(0, 0, 0, 0.05);
+            border: 1px solid #e0e7ff;
+            backdrop-filter: blur(2px);
+        }
+        .exp-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 28px 36px -12px rgba(0, 0, 0, 0.15);
+            border-color: #b9d0f8;
+            background: linear-gradient(145deg, #ffffff, #fafcff);
+        }
+        .exp-number {
+            font-size: 3.2rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #1e3a8a, #3b82f6);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 12px;
+            letter-spacing: -0.02em;
+        }
+        .exp-label {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #1e293b;
+            border-top: 2px solid #e2e8f0;
+            display: inline-block;
+            padding-top: 12px;
+            margin-top: 8px;
+        }
+        .exp-desc {
+            font-size: 0.95rem;
+            color: #475569;
+            margin-top: 12px;
+        }
+        
+        .two-columns {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+        }
+        .obj-list {
+            list-style: none;
+            padding: 0;
+        }
+        .obj-list li {
+            margin-bottom: 12px;
+            padding-left: 20px;
+            position: relative;
+        }
+        .obj-list li::before {
+            content: "▹";
+            color: #2563eb;
+            position: absolute;
+            left: 0;
+        }
+        .contact-info {
+            background: #0f172a;
+            color: white;
+            border-radius: 32px;
+            padding: 40px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .contact-details {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .contact-details a {
+            color: #94a3f8;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        /* слайдер галерея */
+        .gallery-section {
+            background: #f1f5f9;
+        }
+        .swiper {
+            width: 100%;
+            height: 550px;
+            border-radius: 28px;
+            overflow: hidden;
+            box-shadow: 0 20px 35px -12px rgba(0,0,0,0.2);
+        }
+        .swiper-slide {
+            background: #0a1e2f;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .swiper-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            background: #111827;
+        }
+        .swiper-button-next, .swiper-button-prev {
+            color: white;
+            background: rgba(0,0,0,0.5);
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            transition: 0.2s;
+        }
+        .swiper-pagination-bullet {
+            background: white;
+            opacity: 0.7;
+        }
+        .swiper-pagination-bullet-active {
+            background: #3b82f6;
+        }
+        footer {
+            background: #0a1e2f;
+            color: #94a3b8;
+            text-align: center;
+            padding: 28px;
+            font-size: 0.85rem;
+        }
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.2rem; }
+            .section { padding: 50px 0; }
+            .swiper { height: 380px; }
+            .header .container { flex-direction: column; gap: 12px; }
+            .nav { gap: 18px; justify-content: center; }
+            .calculations-grid { grid-template-columns: 1fr; }
+            .exp-number { font-size: 2.5rem; }
+            .exp-card { padding: 24px 16px; }
+            .experience-stats { gap: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+<header class="header">
+    <div class="container">
+        <div class="logo">УРОВЕНЬ<span> 85</span></div>
+        <div class="nav">
+            <a href="#process">Процесс</a>
+            <a href="#calc">Расчеты</a>
+            <a href="#bim">BIM</a>
+            <a href="#objects">Объекты</a>
+            <a href="#experience">Опыт</a>
+            <a href="#gallery">Галерея</a>
+            <a href="#contacts">Контакты</a>
+        </div>
+    </div>
+</header>
+
+<main>
+    <!-- Hero -->
+    <section class="hero">
+        <div class="container">
+            <h1>Разработка конструктивных решений</h1>
+            <p>От идеи заказчика до сопровождения при строительстве — полный цикл проектирования, экспертиза, авторский надзор и BIM-моделирование.</p>
+            <a href="#contacts" class="btn-primary">Обсудить проект →</a>
+        </div>
+    </section>
+
+    <!-- Этапы работ (процесс) -->
+    <section id="process" class="section bg-light">
+        <div class="container">
+            <h2 class="section-title">Этапы работ</h2>
+            <div class="process-grid">
+                <div class="process-card"><div class="process-num">01</div><h3>Техническое задание</h3><p>Предпроектные проработки, принципиальные решения</p></div>
+                <div class="process-card"><div class="process-num">02</div><h3>Расчётное обоснование</h3><p>Проектные решения, статика, динамика, сейсмика</p></div>
+                <div class="process-card"><div class="process-num">03</div><h3>Экспертиза ПД</h3><p>Проверка специалистами, внешняя экспертиза</p></div>
+                <div class="process-card"><div class="process-num">04</div><h3>Рабочая документация</h3><p>Разработка РД, согласования с заказчиком и подрядчиком</p></div>
+                <div class="process-card"><div class="process-num">05</div><h3>Авторский надзор</h3><p>Контроль строительства, корректировка РД по итогам СМР</p></div>
+                <div class="process-card"><div class="process-num">06</div><h3>Повторная экспертиза</h3><p>Корректировка документации, итоговое согласование</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- РАЗДЕЛ РАСЧЁТОВ (КРАСИВЫЙ СПИСОК) -->
+    <section id="calc" class="section">
+        <div class="container">
+            <h2 class="section-title">Любые виды расчётов по несущим конструкциям</h2>
+            <div class="calculations-grid">
+                <div class="calc-item"><div class="calc-icon">🏗️</div><div class="calc-text">Железобетонные конструкции</div></div>
+                <div class="calc-item"><div class="calc-icon">🔩</div><div class="calc-text">Стальные конструкции</div></div>
+                <div class="calc-item"><div class="calc-icon">🧱</div><div class="calc-text">Каменные и кладочные конструкции</div></div>
+                <div class="calc-item"><div class="calc-icon">⛏️</div><div class="calc-text">Расчёт котлованов и ограждений</div></div>
+                <div class="calc-item"><div class="calc-icon">🌍</div><div class="calc-text">Сейсмические воздействия</div></div>
+                <div class="calc-item"><div class="calc-icon">⚠️</div><div class="calc-text">Прогрессирующее обрушение</div></div>
+                <div class="calc-item"><div class="calc-icon">📐</div><div class="calc-text">Поверочные и верификационные расчёты</div></div>
+                <div class="calc-item"><div class="calc-icon">🏭</div><div class="calc-text">Динамика и вибрация оборудования</div></div>
+            </div>
+            <p style="margin-top: 32px; color: #2c3e55; background: #eef2ff; padding: 16px 24px; border-radius: 28px;">✅ Расчётное обоснование любой сложности: промышленные и гражданские объекты, реконструкция, уникальные сооружения.</p>
+        </div>
+    </section>
+
+    <!-- BIM моделирование + авторский надзор -->
+    <section id="bim" class="section bg-light">
+        <div class="container">
+            <div class="two-columns">
+                <div>
+                    <h2 class="section-title" style="margin-bottom: 1rem;">BIM-моделирование</h2>
+                    <p style="font-size: 1.05rem;">Информационное моделирование зданий на всех этапах жизненного цикла. Точные clash-тесты, визуализация, цифровая платформа для стройки.</p>
+                    <p style="margin-top: 16px;">Сокращение ошибок, прозрачность решений, автоматическая спецификация. Работа в Revit, Tekla, Navisworks.</p>
+                </div>
+                <div>
+                    <h2 class="section-title" style="margin-bottom: 1rem;">Авторский надзор</h2>
+                    <p style="font-size: 1.05rem;">Контроль соответствия строительства проектной документации, оперативное решение узлов, проверка материалов и качества.</p>
+                    <p style="margin-top: 16px;">Выезды на объект, корректировка РД, взаимодействие с подрядчиком и экспертизой.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Объекты гражданские и промышленные -->
+    <section id="objects" class="section">
+        <div class="container">
+            <h2 class="section-title">Основные объекты</h2>
+            <div class="two-columns" style="margin-top: 30px;">
+                <div>
+                    <h3 style="font-size: 1.5rem; margin-bottom: 20px; color: #1e3a8a;">🏢 Гражданское назначение</h3>
+                    <ul class="obj-list">
+                        <li>ЖК «Цветной город», СПБ</li>
+                        <li>ТЦ «Июнь», реконструкция, СПб</li>
+                        <li>МФК «Ботаника», Москва</li>
+                        <li>ЖК «Маленькая Франция», 20 линия В.О.</li>
+                        <li>ЖК «Monodom line», 11 линия В.О.</li>
+                        <li>ДОО на 150 мест, Парголово</li>
+                        <li>Школа на 610 мест, Октябрьская наб.</li>
+                        <li>Спортивно-оздоровительный комплекс, Череповец</li>
+                        <li>Реконструкция перинатального центра, Псков</li>
+                        <li>Федеральный тренировочный центр (тоннель, тир), ЛО</li>
+                        <li>ЖК «Терра», ул. Земледельческая</li>
+                        <li>ЖК «Три ветра», ул. Савушкина</li>
+                        <li>Василеостровский рынок, СПб</li>
+                        <li>Школа на 550 мест, пос. Ковалёво</li>
+                        <li>Приспособление под апартаменты, Невский пр.</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 style="font-size: 1.5rem; margin-bottom: 20px; color: #1e3a8a;">🏭 Промышленное назначение</h3>
+                    <ul class="obj-list">
+                        <li>Комплекс ЛОС, СПБ, Советский пр.</li>
+                        <li>Перевалка газового конденсата, Усть-Луга (котлованы)</li>
+                        <li>Логистический комплекс «Спортмастер», ЛО</li>
+                        <li>Картофелехранилище + завод круп, Новгородская обл.</li>
+                        <li>Космодром «Восточный» — лабораторный корпус</li>
+                        <li>Комплекс переработки ТРО, НВАЭС</li>
+                        <li>ПИЯФ — комплекс зданий, капремонт</li>
+                        <li>Цех медицинских препаратов, Липецкая обл.</li>
+                        <li>Завод металлоконструкций (дор. элементы, цинкование), ЛО</li>
+                        <li>Производство военной радиоаппаратуры, ул. Коли Томчака</li>
+                        <li>Завод сварочных электродов, Петергоф</li>
+                        <li>Здания депо, Владивосток</li>
+                        <li>Складской комплекс (военный склад), ул. Обручевых</li>
+                        <li>Таксопарк, Москва, ул. Василия Петушкова</li>
+                    </ul>
+                </div>
+            </div>
+            <div style="margin-top: 40px; background: #eef2ff; border-radius: 28px; padding: 24px; text-align: center;">
+                <p style="font-weight: 500;">✅ Более 80 реализованных проектов — от уникальных жилых комплексов до объектов специальной инфраструктуры.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- НОВЫЙ РАЗДЕЛ: ОПЫТ ПРОЕКТИРОВАНИЯ -->
+    <section id="experience" class="section bg-light">
+        <div class="container">
+            <h2 class="section-title">Опыт проектирования</h2>
+            <div class="experience-stats">
+                <div class="exp-card">
+                    <div class="exp-number">420 000+</div>
+                    <div class="exp-label">м² недвижимости</div>
+                    <div class="exp-desc">спроектировано жилых, общественных и промышленных площадей</div>
+                </div>
+                <div class="exp-card">
+                    <div class="exp-number">18 лет</div>
+                    <div class="exp-label">на рынке</div>
+                    <div class="exp-desc">стабильность, экспертиза и доверие с 2007 года</div>
+                </div>
+                <div class="exp-card">
+                    <div class="exp-number">1000+</div>
+                    <div class="exp-label">объектов</div>
+                    <div class="exp-desc">различного назначения — от коттеджей до космодромов</div>
+                </div>
+            </div>
+            <p style="text-align: center; margin-top: 24px; font-weight: 500; color: #1e40af;">Каждый проект — уникальное инженерное решение, подкреплённое многолетним опытом</p>
+        </div>
+    </section>
+
+    <!-- ГАЛЕРЕЯ ПОРТФОЛИО (ПЕРЕД КОНТАКТАМИ) -->
+    <section id="gallery" class="section gallery-section">
+        <div class="container">
+            <h2 class="section-title">Портфолио проектов</h2>
+            <div style="margin-top: 30px;">
+                <div class="swiper portfolioSwiper">
+                    <div class="swiper-wrapper" id="swiper-wrapper-container">
+                        <!-- фото будут добавлены скриптом -->
+                    </div>
+                    <div class="swiper-button-next"></div>
+                    <div class="swiper-button-prev"></div>
+                    <div class="swiper-pagination"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- КОНТАКТЫ (после галереи) -->
+    <section id="contacts" class="section bg-light">
+        <div class="container">
+            <div class="contact-info">
+                <div>
+                    <h3 style="font-size: 1.7rem; margin-bottom: 8px;">Свяжитесь с нами</h3>
+                    <p style="opacity: 0.8;">Разработка конструктивных решений «под ключ»</p>
+                </div>
+                <div class="contact-details">
+                    <span>📞 <a href="tel:+79516888448">+7 (951) 688-84-48</a></span>
+                    <!--<span>🌐 <a href="https://kr-project.com" target="_blank">kr-project.com</a></span>-->
+                    <span>📍 Санкт-Петербург / работа по всей РФ</span>
+                    <!--<span>✉️ <a href="mailto:info@kr-project.com">info@kr-project.com</a></span>-->
+                </div>
+            </div>
+        </div>
+        <div class="container" style="display: flex;justify-content: center;align-items: center;height: 10vh;font-family:Inter;margin-top: 4vh;  " ><a href="УРОВЕНЬ 85-портфолио.pdf" download="УРОВЕНЬ 85-портфолио.pptx" style="text-decoration: none;"><button style="background: #0f172a;color: white;border-radius: 32px;padding: 35px;border: none;outline: none;font-family: inherit;font-size: 1.5rem;" onclick="">Скачать Портфолио</button></a></div>
+    </section>
+</main>
+
+<footer>
+    <p>УРОВЕНЬ 85 — Разработка конструктивных решений. Все права защищены.</p>
+    <!--<p style="margin-top: 8px; font-size: 0.75rem;">Проектирование, BIM, авторский надзор, экспертиза</p>-->
+</footer>
+
+<!-- Swiper JS -->
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script>
+    // СПИСОК ВСЕХ ФАЙЛОВ ИЗОБРАЖЕНИЙ (без подписей)
+    const imageFiles = [
+        "1.jpg",
+        "IMG_20180831_161427_HDR.jpg",
+        "IMG_20191122_135210.jpg",
+        "IMG_20191122_135310.jpg",
+        "IMG_20210325_142547.jpg",
+        "IMG_20210624_150532.jpg",
+        "IMG_20210805_143346.jpg",
+        "IMG_20240215_105207.jpg",
+        "IMG_20241001_102820.jpg",
+        "IMG_20241001_102911.jpg",
+        "IMG_20241022_130235.jpg",
+        "whatsapp-image-2025-12-17-at-15.39.30-1536x1152.jpeg",
+        "Ан1.jpg",
+        "АН2.jpg",
+        "ан3.jpg",
+        "ан4.jpg",
+        "балка.png",
+        "Булавского ревит 1.jpg",
+        "Булавского ревит 2.jpg",
+        "Булавского РС1.jpg",
+        "Булавского РС2.jpg",
+        "Булавского фунд.jpg",
+        "Напряжения 2.JPG",
+        "птичка1.jpg",
+        "РС ботаника.JPG",
+        "Спортмастер 1.png",
+        "Спортмастер 2.png",
+        "Спортмастер 3.png",
+        "Спортмастер 4.png",
+        "Терр 2уч-2.JPG",
+        "Устойчивость.png"
+    ];
+
+    // Корректный путь — из той же папки, что и html
+    function getImagePath(fileName) {
+        return "./" + encodeURIComponent(fileName);
+    }
+
+    const swiperWrapper = document.getElementById("swiper-wrapper-container");
+    if (swiperWrapper) {
+        imageFiles.forEach(file => {
+            const slideDiv = document.createElement("div");
+            slideDiv.className = "swiper-slide";
+            const img = document.createElement("img");
+            img.src = getImagePath(file);
+            img.alt = "";
+            img.loading = "lazy";
+            img.onerror = function() {
+                console.warn("Не загрузилось:", img.src);
+                this.style.display = "none";
+                this.parentElement.style.background = "#1e293b";
+                const placeholder = document.createElement("div");
+                placeholder.innerText = "🖼️";
+                placeholder.style.color = "#fff";
+                placeholder.style.fontSize = "2rem";
+                this.parentElement.appendChild(placeholder);
+            };
+            slideDiv.appendChild(img);
+            swiperWrapper.appendChild(slideDiv);
+        });
+    }
+
+    document.addEventListener("DOMContentLoaded", function() {
+        const swiper = new Swiper('.portfolioSwiper', {
+            loop: true,
+            autoplay: {
+                delay: 2800,
+                disableOnInteraction: false,
+                pauseOnMouseEnter: true,
+            },
+            speed: 700,
+            spaceBetween: 0,
+            effect: 'slide',
+            navigation: {
+                nextEl: '.swiper-button-next',
+                prevEl: '.swiper-button-prev',
+            },
+            pagination: {
+                el: '.swiper-pagination',
+                clickable: true,
+                dynamicBullets: true,
+            },
+            keyboard: {
+                enabled: true,
+            },
+            grabCursor: true,
+            slidesPerView: 1,
+        });
+    });
+</script>
+<style>
+    .swiper-slide img {
+        transition: transform 0.3s ease;
+        background: #0f172a;
+    }
+    .swiper-slide:hover img {
+        transform: scale(1.02);
+    }
+    .contact-info a {
+        transition: 0.2s;
+    }
+    .contact-info a:hover {
+        color: #ffffff;
+        text-decoration: underline;
+    }
+    .obj-list li {
+        transition: 0.1s;
+    }
+    .obj-list li:hover {
+        transform: translateX(5px);
+        color: #1e3a8a;
+    }
+    @media (max-width: 640px) {
+        .swiper {
+            height: 350px;
+        }
+        .swiper-button-next, .swiper-button-prev {
+            width: 30px;
+            height: 30px;
+        }
+    }
+    .swiper-slide {
+        background: #0f172a;
+    }
+</style>
+</body>
+</html>
